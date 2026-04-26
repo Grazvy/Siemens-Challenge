@@ -2,6 +2,8 @@
 
 Siemens Living Playbook is a legal technology prototype. The application lets a legal user upload an Excel-based contract playbook, describe the current negotiation context, and receive AI-assisted clause classifications that identify which playbook positions are relevant, helpful, or irrelevant for the scenario.
 
+The tool also provides an upload flow for finished contracts, which are assessed using the statistics engine to count the specific conditions agreed upon for each clause. These results are stored in a database as the basis of the statistics view, and the tool additionally tracks all lawyer requests made during review.
+
 The project was built for the Siemens legal challenge and combines a lightweight FastAPI backend with a browser-based interface for playbook review, clause inspection, and legal workflow support.
 
 ## Features
@@ -14,21 +16,6 @@ The project was built for the Siemens legal challenge and combines a lightweight
 - Track negotiation statistics through uploads of finalized contracts and lawyer review requests.
 - Use a standalone validation script to compare a Word contract against the playbook rules.
 - Review included sample Siemens NDA documents, PDFs, statistics assets, and playbook examples.
-
-## Project Structure
-
-```text
-.
-├── app.py                         # FastAPI server and API routes
-├── Playbook_engine.py             # Playbook parsing and clause classification logic
-├── Validation_engine.py           # Contract-vs-playbook validation script
-├── v3.html                        # Browser UI for the Living Playbook app
-├── Playbook.json                  # JSON playbook sample
-├── Sample NDA Playbook.csv.xlsx   # Excel playbook sample
-├── Siemens Sample Documents/      # Sample NDA and playbook documents
-├── statistics/                    # Generated analysis images
-└── requirements.txt               # Python dependencies
-```
 
 ## Requirements
 
@@ -65,12 +52,6 @@ cp .env.example .env
 
 Then edit `.env` and set `OPENAI_API_KEY`.
 
-Optionally choose a model:
-
-```bash
-export OPENAI_MODEL="gpt-5.5"
-```
-
 ## Run the Web App
 
 Run the launcher:
@@ -95,44 +76,12 @@ http://127.0.0.1:8000
 
 In the interface, upload `Sample NDA Playbook.csv.xlsx`, enter a negotiation scenario, and review the clause classifications.
 
-## API Endpoints
+## Statistics Tracking
 
-- `GET /api/health` - health check
-- `POST /api/playbook/upload` - upload an `.xlsx` playbook
-- `POST /api/playbook/classify` - classify uploaded clauses against a negotiation context
+The tool provides an upload flow for concluded contracts. Uploaded final contracts are assessed by the statistics engine, which counts the specific conditions agreed upon for each clause. These results are stored in a database and form the basis of the statistics view.
 
-## Standalone Contract Validation
-
-The validation script compares a Word contract against the JSON playbook:
-
-```bash
-python Validation_engine.py
-```
-
-By default, it loads:
-
-- `Playbook.json`
-- `Sample Standard NDA.docx`
-
-The script prints a sorted JSON result and summary counts for the evaluated playbook rules.
-
-## Playbook Format
-
-Uploaded Excel playbooks must include these columns:
-
-- `Clause #`
-- `Clause Name`
-- `Why It Matters (Summary)`
-- `Preferred Position`
-- `Fallback 1`
-- `Fallback 2`
-- `Red Line`
-- `Escalation Trigger`
+The tool also tracks all lawyer requests made during review, including clause-level requests and full-agreement requests, so escalation patterns can be analyzed over time.
 
 ## Security Notes
 
 Do not commit API keys or `.env` files. The application reads `OPENAI_API_KEY` from the environment, and `.gitignore` excludes local environment files and Python cache output.
-
-## Disclaimer
-
-This is a hackathon prototype and should not be treated as legal advice. AI-generated classifications should be reviewed by qualified legal professionals before use in real negotiations.
