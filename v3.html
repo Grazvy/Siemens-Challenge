@@ -91,7 +91,7 @@
         .chart-card.compact { min-height: 0; }
         .chart-card.wide { grid-column: 1 / -1; justify-self: center; width: min(720px, 100%); }
         .chart-image { width: 100%; height: auto; display: block; border-radius: 6px; background: white; }
-        .chart-card.compact .chart-image { height: 260px; object-fit: contain; }
+        .chart-card.compact .chart-image { height: 340px; object-fit: contain; }
 
         .detail-panel { width: 0; background: var(--panel-bg); border-left: 0 solid var(--border); overflow-y: auto; transition: width 0.3s; }
         .detail-panel.open { width: 420px; border-left: 1px solid var(--border); }
@@ -188,7 +188,7 @@
                 <input type="file" id="finalizeInput" style="display: none;" onchange="alert(&#39;Agreement Finalized&#39;)">
                 <input type="file" id="playbookInput" accept=".xlsx" style="display: none;" onchange="uploadPlaybook(event)">
                 
-                <button class="btn btn-finalize" onclick="document.getElementById(&#39;finalizeInput&#39;).click()">Finalize Agreement</button>
+                <button class="btn btn-finalize" onclick="document.getElementById(&#39;finalizeInput&#39;).click()">Upload Concluded Contract</button>
                 <button id="uploadBtn" class="btn btn-upload" onclick="openPlaybookPicker()">Upload Playbook</button>
                 <button onclick="toggleTheme()" style="background:none; border:none; cursor:pointer; font-size:18px;">🌓</button>
             </div>
