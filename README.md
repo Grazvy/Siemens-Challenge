@@ -11,6 +11,7 @@ The project was built for the Siemens legal challenge and combines a lightweight
 - Classify each clause against a negotiation context using the OpenAI API.
 - Run clause evaluations in parallel for faster review.
 - View uploaded clauses, relevance labels, and AI reasoning in a web interface.
+- Track negotiation statistics through uploads of finalized contracts and lawyer review requests.
 - Use a standalone validation script to compare a Word contract against the playbook rules.
 - Review included sample Siemens NDA documents, PDFs, statistics assets, and playbook examples.
 
