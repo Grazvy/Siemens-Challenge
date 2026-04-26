@@ -1,0 +1,131 @@
+{
+  "Sample NDA Playbook": {
+    "1": {
+      "Clause Name": "Type of NDA",
+      "Why It Matters (Summary)": "Determines if our info is protected",
+      "Preferred Position": "Bilateral (mutual) NDA",
+      "Fallback 1": "Convert unilateral to bilateral by mirroring obligations",
+      "Fallback 2": "Accept a unilateral NDA only if our organization is the sole disclosing party (i.e., you are the beneficiary)",
+      "Red Line": "Unilateral NDA where you are recieving party only",
+      "Escalation Trigger": "Counterparty refuses bilateral and you will share info"
+    },
+    "2": {
+      "Clause Name": "Marking of Confidential Info",
+      "Why It Matters (Summary)": "Controls scope of what's protected and compliance burden",
+      "Preferred Position": "Must be marked \"Confidential\"",
+      "Fallback 1": "Information is confidential if marked OR if its confidential nature would be evident to a reasonable person",
+      "Fallback 2": "All information is deemed confidential, but with a practical mechanism for the disclosing party to designate specific items as non-confidential",
+      "Red Line": "Definition that treats all information as confidential with no marking mechanism and no reasonable-person standard",
+      "Escalation Trigger": "Counterparty insists that all information is confidential with no exceptions or marking process"
+    },
+    "3": {
+      "Clause Name": "Exceptions to Confidentiality",
+      "Why It Matters (Summary)": "Protects against liability for info already known or independently created",
+      "Preferred Position": "All 4 standard exceptions (public, prior possession, third party, independent development)",
+      "Fallback 1": "3 of 4 exceptions if missing one is low risk",
+      "Fallback 2": "Modified language if all 4 categories conceptually covered",
+      "Red Line": "Fewer than 3 exceptions",
+      "Escalation Trigger": "\"Independently developed\" exception is missing and cannot be added"
+    },
+    "4": {
+      "Clause Name": "Permitted Recipients",
+      "Why It Matters (Summary)": "Enables operational use of info with affiliates, advisors, contractors",
+      "Preferred Position": "Need-to-know disclosure to employees, affiliates, agents, advisors, contractors with equivalent NDA",
+      "Fallback 1": "Employees and affiliates with prior notice",
+      "Fallback 2": "Employees and affiliates with prior consent",
+      "Red Line": "Limits disclosure exclusively to named individuals or requires consent for sharing with affiliated entities",
+      "Escalation Trigger": "Does not permit sharing with affiliates or advisors under any circumstances"
+    },
+    "5": {
+      "Clause Name": "Return/Destruction of Backups",
+      "Why It Matters (Summary)": "Prevents technically/legally impossible compliance obligations",
+      "Preferred Position": "Return/destroy on request with exemptions for: (a) routine IT backup, (b) copies required to be retained under law",
+      "Fallback 1": "Return/destroy on request with exemptions for copies required to be retained under law only",
+      "Fallback 2": "Return/destroy on request with certification, but with reasonable timeframe (e.g., 60 days) to comply",
+      "Red Line": "Immediate destruction of all copies with no exemptions",
+      "Escalation Trigger": "Counterparty insists on destruction of all copies including backups with written certification"
+    },
+    "6": {
+      "Clause Name": "Liability for Correctness",
+      "Why It Matters (Summary)": "Prevents inappropriate warranty exposure at NDA stage",
+      "Preferred Position": "\"AS IS\" — no warranty, no liability for use/reliance",
+      "Fallback 1": "No warranty",
+      "Fallback 2": "Limited warranty",
+      "Red Line": "Full warranty",
+      "Escalation Trigger": "Counterparty insists on accuracy warranties backed by indemnification"
+    },
+    "7": {
+      "Clause Name": "Contractual Penalty",
+      "Why It Matters (Summary)": "Prevents disproportionate financial exposure for breach",
+      "Preferred Position": "No penalty clause",
+      "Fallback 1": "Penalty clause only if: (a) the burden of proof for the breach remains with the disclosing party, (b) the penalty amount is commercially reasonable and proportionate, and (c) the penalty is the sole monetary remedy",
+      "Fallback 2": "Penalty clause with a cap that is proportionate to the value of the engagement, and only for willful or grossly negligent breaches",
+      "Red Line": "Uncapped penalty, regarless of fault or penalty that is cumulative with unlimited damages",
+      "Escalation Trigger": "Any contractual penalty clause should be reviewed by senior legal before acceptance"
+    },
+    "8": {
+      "Clause Name": "Other Liabilities / Indemnification",
+      "Why It Matters (Summary)": "Controls financial exposure framework",
+      "Preferred Position": "No indemnification clause",
+      "Fallback 1": "Reasonable limitation of liability (e.g., exemption for slight negligence) that applies equally to both parties",
+      "Fallback 2": "Indemnification clause limited to direct damages only, with a reasonable cap, and excluding consequential, indirect, special, and punitive damages",
+      "Red Line": "One-sided indemnification, any inclusion of punitive or consequential damages, or any indemnity that extends to third-party claims unrelated to the NDA",
+      "Escalation Trigger": "Any indemnification clause or liability provision that goes beyond standard statutory liability "
+    },
+    "9": {
+      "Clause Name": "IP Rights / Know-How",
+      "Why It Matters (Summary)": "Prevents unintended transfer of IP ownership or license grants",
+      "Preferred Position": "No license/rights granted or implied",
+      "Fallback 1": "No license granted, with an acknowledgment that any jointly created IP during the NDA period will be addressed in a separate agreement to be negotiated in good faith",
+      "Fallback 2": "No license granted; each party retains ownership of its pre-existing IP; joint inventions to be jointly owned with each party free to exploit independently",
+      "Red Line": "Any clause that transfers IP ownership, grants an irrevocable license, or assigns rights to inventions or know-how arising from the information exchange",
+      "Escalation Trigger": "Any IP assignment, license grant, or joint ownership clause"
+    },
+    "10": {
+      "Clause Name": "Non-Solicitation",
+      "Why It Matters (Summary)": "Prevents overbroad employment restrictions",
+      "Preferred Position": "No non-solicitation clause in NDA",
+      "Fallback 1": "Limited to: direct solicitation only, involved employees only, NDA term only",
+      "Fallback 2": "Broader clause but no penalty",
+      "Red Line": "Any non-solicitation clause that applies to unsolicited applications, covers all employees regardless of involvement, or includes a contractual penalty",
+      "Escalation Trigger": "Any non-solicitation clause with a penalty"
+    },
+    "11": {
+      "Clause Name": "Contract Term / Confidentiality Period",
+      "Why It Matters (Summary)": "Ensures manageable, defined obligations",
+      "Preferred Position": "NDA term: 2–3 years. Confidentiality: 5 years from each disclosure, surviving termination",
+      "Fallback 1": "Confidentiality period 3–7 years from disclosure",
+      "Fallback 2": "Confidentiality = NDA term + fixed survival (e.g., 3 years post-termination)",
+      "Red Line": "Perpetual/indefinite confidentiality",
+      "Escalation Trigger": "Counterparty insists on perpetual confidentiality or a confidentiality period shorter than 3 years"
+    },
+    "12": {
+      "Clause Name": "Choice of Law",
+      "Why It Matters (Summary)": "Determines interpretation, enforcement, and precedent for future agreements",
+      "Preferred Position": "Our own jurisdiction's law",
+      "Fallback 1": "Neutral third jurisdiction (well-established, commercially sophisticated)",
+      "Fallback 2": "Counterparty's law if well-established commercial jurisdiction and NDA is balanced",
+      "Red Line": "Unpredictable legal system",
+      "Escalation Trigger": "Proposed governing law is from a jurisdiction outside of your organization's country of incorporation or primary place of business"
+    },
+    "13": {
+      "Clause Name": "Dispute Resolution / Language",
+      "Why It Matters (Summary)": "Protects confidentiality of proceedings",
+      "Preferred Position": "International arbitration (e.g., ICC Rules) with a neutral seat, conducted in English. Explicit carve-out allowing either party to seek injunctive relief from ordinary courts",
+      "Fallback 1": "Arbitration under recognized institutional rules (e.g., LCIA, SIAC, DIS) with a neutral seat",
+      "Fallback 2": "Ordinary courts of a neutral jurisdiction, provided the NDA includes provisions for confidential treatment of proceedings",
+      "Red Line": "Exclusive jurisdiction of the counterparty's local courts with no arbitration option, especially in cross-border agreements",
+      "Escalation Trigger": "Provides for ordinary courts in the counterparty's jurisdiction with no alternative"
+    },
+    "14": {
+      "Clause Name": "Signatures / Authority",
+      "Why It Matters (Summary)": "Ensures NDA is legally binding and enforceable",
+      "Preferred Position": "Duly authorized representatives",
+      "Fallback 1": "Electronic signatures via established e-signature platforms where counterparty confirms signatory's authority in writing",
+      "Fallback 2": "Single signatory from the counterparty if they provide evidence of signing authority (e.g., power of attorney, board resolution)",
+      "Red Line": "Counterparty's signatory authority cannot be verified",
+      "Escalation Trigger": "Any doubt about the counterparty's signatory authority"
+    }
+  }
+}
+

@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<!-- saved from url=(0060)file:///Users/tamar/Downloads/gemini-code-1777163427663.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siemens Living Playbook — v3.4</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;700&display=swap');
+
+        :root {
+            --bg: #f4f7f9;
+            --sidebar-bg: #ffffff;
+            --panel-bg: #ffffff;
+            --topbar-bg: rgba(255, 255, 255, 0.9);
+            --border: #e1e8ed;
+            --text-main: #000000;
+            --text-sub: #5a6772;
+            --teal: #00ffb9;
+            --petroleum: #005f6b;
+            --stone: #ebf0f2;
+            --font-body: 'DM Sans', sans-serif;
+            --font-mono: 'IBM Plex Mono', monospace;
+            transition: background 0.3s ease;
+        }
+
+        [data-theme="dark"] {
+            --bg: #0b0f1a;
+            --sidebar-bg: #111827;
+            --panel-bg: #1a2336;
+            --topbar-bg: rgba(11, 15, 26, 0.95);
+            --border: rgba(255, 255, 255, 0.08);
+            --text-main: #e8edf5;
+            --text-sub: #94a3b8;
+            --stone: #243043; /* ADDED: Darker tone for highlighted rows in dark mode */
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: var(--font-body); background: var(--bg); color: var(--text-main); font-size: 13px; overflow: hidden; height: 100vh; }
+
+        .app-container { display: grid; grid-template-columns: 240px 1fr; height: 100vh; }
+
+        .sidebar { background: var(--sidebar-bg); border-right: 1px solid var(--border); display: flex; flex-direction: column; }
+        .sidebar-logo { padding: 24px; border-bottom: 1px solid var(--border); }
+        .logo-label { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--petroleum); font-weight: 700; }
+        .logo-title { font-size: 18px; font-weight: 800; }
+        
+        .nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 24px; cursor: pointer; color: var(--text-sub); transition: 0.2s; border-right: 4px solid transparent; }
+        .nav-item:hover { background: var(--stone); color: var(--text-main); }
+        .nav-item.active { border-right-color: var(--petroleum); color: var(--petroleum); background: rgba(0, 95, 107, 0.05); }
+        
+        .profile-section { margin-top: auto; padding: 20px; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+        .avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--petroleum); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 11px; }
+
+        .main { display: flex; flex-direction: column; overflow: hidden; position: relative; }
+        .topbar { padding: 16px 32px; background: var(--topbar-bg); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; backdrop-filter: blur(10px); }
+        
+        .btn { padding: 8px 14px; border-radius: 6px; cursor: pointer; font-family: var(--font-mono); font-size: 10px; font-weight: 600; display: flex; align-items: center; gap: 6px; transition: 0.2s; border: 1px solid var(--petroleum); }
+        .btn-upload { background: var(--petroleum); color: white; }
+        .btn-finalize { background: transparent; color: var(--petroleum); }
+
+        .view-wrapper { display: flex; flex: 1; overflow: hidden; }
+        .content-scroll { flex: 1; overflow-y: auto; padding: 24px 32px; display: flex; flex-direction: column; gap: 20px; }
+
+        .panel { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+        .table-container { overflow-y: auto; max-height: 600px; }
+        .main-table { width: 100%; border-collapse: collapse; }
+        .main-table th { position: sticky; top: 0; background: var(--panel-bg); text-align: left; padding: 12px 20px; font-size: 10px; text-transform: uppercase; color: var(--text-sub); border-bottom: 1px solid var(--border); font-family: var(--font-mono); z-index: 1; }
+        .main-table td { padding: 14px 20px; border-bottom: 1px solid var(--border); }
+        
+        /* LABELS */
+        .relevancy-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 8px; }
+        .dot-relevant { background-color: #27ae60; box-shadow: 0 0 5px rgba(39, 174, 96, 0.4); }
+        .dot-helpful { background-color: #f39c12; box-shadow: 0 0 5px rgba(243, 156, 18, 0.4); }
+        .dot-irrelevant { background-color: #7f8c8d; box-shadow: 0 0 5px rgba(127, 140, 141, 0.25); }
+        .label-text { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        .status-text { color: var(--text-sub); font-size: 11px; font-family: var(--font-mono); }
+        .error-text { color: #e74c3c; font-size: 11px; font-family: var(--font-mono); }
+        .evaluation-spinner { width: 14px; height: 14px; border: 2px solid var(--border); border-top-color: var(--petroleum); border-radius: 50%; display: inline-block; animation: spin 0.8s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .clickable-row { cursor: pointer; transition: 0.1s; }
+        .clickable-row:hover { background: var(--stone); }
+        .clickable-row.active { background: rgba(0, 95, 107, 0.08); }
+
+        /* STATS GRID */
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+        .chart-card { background: var(--panel-bg); border: 1px solid var(--border); border-radius: 12px; padding: 20px; min-height: 250px; }
+        .chart-header { font-size: 11px; font-weight: 700; color: var(--text-sub); margin-bottom: 15px; text-transform: uppercase; font-family: var(--font-mono); }
+
+        .detail-panel { width: 0; background: var(--panel-bg); border-left: 0 solid var(--border); overflow-y: auto; transition: width 0.3s; }
+        .detail-panel.open { width: 420px; border-left: 1px solid var(--border); }
+        .detail-content { padding: 24px; min-width: 420px; }
+        .pos-card { border-left: 4px solid var(--border); padding: 12px; background: var(--bg); border-radius: 4px; margin-bottom: 12px; }
+        
+        .escalation-box { background: rgba(231, 76, 60, 0.05); border: 1px solid rgba(231, 76, 60, 0.2); padding: 16px; border-radius: 8px; margin-top: 24px; }
+        .escalation-header { font-size: 10px; color: #e74c3c; font-weight: 700; font-family: var(--font-mono); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
+
+        .chat-container { border: 1px solid var(--border); border-radius: 12px; background: var(--panel-bg); margin-top: auto; flex-shrink: 0; }
+        .chat-input-area { display: flex; padding: 8px; gap: 8px; border-top: 1px solid var(--border); }
+        .chat-input { flex: 1; border: 1px solid var(--border); border-radius: 6px; padding: 8px; background: var(--bg); color: var(--text-main); }
+
+        /* MODAL STYLES */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(4px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-card {
+            background: var(--panel-bg);
+            border-radius: 12px;
+            width: 500px;
+            padding: 32px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .modal-title { font-size: 18px; font-weight: 700; margin-bottom: 16px; color: var(--text-main); }
+        .modal-label { font-size: 10px; font-weight: 700; font-family: var(--font-mono); color: var(--text-sub); margin-bottom: 6px; display: block; text-transform: uppercase; }
+        .modal-input { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 6px; margin-bottom: 16px; background: var(--bg); color: var(--text-main); font-family: var(--font-body); }
+        .modal-textarea { width: 100%; height: 120px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text-main); margin-bottom: 20px; resize: none; font-family: var(--font-body); }
+        .modal-actions { display: flex; justify-content: flex-end; gap: 12px; }
+    </style>
+</head>
+<body data-theme="light">
+
+<div class="modal-overlay" id="reviewModal" style="display: none;">
+    <div class="modal-card">
+        <h3 class="modal-title" id="modalTitle">Requesting Entire Agreement Review</h3>
+        <label class="modal-label">Subject / Title</label>
+        <input type="text" class="modal-input" placeholder="Enter subject...">
+        <label class="modal-label">Reasoning / Message</label>
+        <textarea class="modal-textarea" placeholder="Provide context or reasoning for this request..."></textarea>
+        <div class="modal-actions">
+            <button class="btn btn-finalize" onclick="closeReviewModal()">Cancel</button>
+            <button class="btn btn-upload" onclick="closeReviewModal()">Send Request</button>
+        </div>
+    </div>
+</div>
+
+<div class="app-container">
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-label">SIEMENS LEGAL</div>
+            <div class="logo-title">Living Playbook</div>
+        </div>
+        <nav style="margin-top: 20px;">
+            <div class="nav-item active" onclick="switchView(&#39;clauses&#39;)">Playbook</div>
+            <div class="nav-item" onclick="switchView(&#39;stats&#39;)">Statistics</div>
+            
+        </nav>
+
+        <div class="sidebar-footer" style="padding: 20px;">
+            <div style="font-size: 9px; color: var(--text-sub); margin-bottom: 6px;">ACTIVE PLAYBOOK</div>
+            <select id="activePlaybook" style="width:100%; padding:6px; font-size:11px; border-radius:4px; background:var(--stone); border:1px solid var(--border);">
+                <option>Upload required</option>
+                <option>MSA Playbook v1.1</option>
+            </select>
+        </div>
+
+        <div class="profile-section">
+            <div class="avatar">TS</div>
+            <div>
+                <div style="font-weight: bold; font-size: 11px;">Tamar Samkharadze</div>
+                <div style="font-size: 10px; color: var(--text-sub);">Legal &amp; Compliance</div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+        <div class="topbar">
+            <h2 id="viewTitle" style="font-size: 16px; font-weight: 700;">Playbook Clauses</h2>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <span id="topbarStatus" class="status-text"></span>
+                <input type="file" id="finalizeInput" style="display: none;" onchange="alert(&#39;Agreement Finalized&#39;)">
+                <input type="file" id="playbookInput" accept=".xlsx" style="display: none;" onchange="uploadPlaybook(event)">
+                
+                <button class="btn btn-finalize" onclick="document.getElementById(&#39;finalizeInput&#39;).click()">Finalize Agreement</button>
+                <button id="uploadBtn" class="btn btn-upload" onclick="openPlaybookPicker()">Upload Playbook</button>
+                <button onclick="toggleTheme()" style="background:none; border:none; cursor:pointer; font-size:18px;">🌓</button>
+            </div>
+        </div>
+
+        <div class="view-wrapper">
+            <div class="content-scroll" id="clausesView" style="display: flex;">
+                <div style="display: flex; justify-content: flex-end;">
+                    <button class="btn btn-finalize" style="border-color: #f39c12; color: #f39c12;" onclick="openReviewModal(&#39;Requesting Entire Agreement Review&#39;)">Request Entire Agreement Review</button>
+                </div>
+
+                <div class="panel">
+                    <div class="table-container">
+                        <table class="main-table">
+                            <thead>
+                                <tr>
+                                    <th>Clause Name</th>
+                                    <th>Summary</th>
+                                    <th style="width: 120px;">Evaluation</th>
+                                </tr>
+                            </thead>
+                            <tbody id="clauseBody">
+                                <tr>
+                                    <td colspan="3" class="status-text">Upload a playbook to load clauses.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="chat-container">
+                    <div style="padding: 8px 16px; font-size: 10px; font-weight: bold; color: var(--petroleum);">ASK THE PLAYBOOK</div>
+                    <div class="chat-input-area">
+                        <input id="scenarioInput" type="text" class="chat-input" placeholder="Upload a playbook first..." disabled onkeydown="handleScenarioKey(event)">
+                        <button id="askBtn" onclick="submitScenario()" disabled style="background: var(--petroleum); color: white; border: none; padding: 0 16px; border-radius: 4px; cursor: pointer;">Ask</button>
+                    </div>
+                    <div id="chatStatus" class="status-text" style="padding: 0 16px 10px;"></div>
+                </div>
+            </div>
+
+            <div class="content-scroll" id="statsView" style="display: none;">
+                <div class="stats-grid">
+                    <div class="chart-card">
+                        <div class="chart-header">Agreement Volume (Last 6 Months)</div>
+                        <div style="height: 180px; width: 100%; display: flex; align-items: flex-end; gap: 20px; padding-bottom: 20px;">
+                            <svg viewBox="0 0 400 150" style="width: 100%; height: 100%;">
+                                <path d="M0,120 Q50,110 100,80 T200,60 T300,40 T400,20" fill="none" stroke="var(--petroleum)" stroke-width="3"></path>
+                                <circle cx="100" cy="80" r="4" fill="var(--petroleum)"></circle>
+                                <circle cx="200" cy="60" r="4" fill="var(--petroleum)"></circle>
+                                <circle cx="300" cy="40" r="4" fill="var(--petroleum)"></circle>
+                                <circle cx="400" cy="20" r="4" fill="var(--petroleum)"></circle>
+                            </svg>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 10px; color: var(--text-sub); font-family: var(--font-mono);">
+                            <span>JAN</span><span>FEB</span><span>MAR</span><span>APR</span><span>MAY</span><span>JUN</span>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-header">Negotiation Outcomes</div>
+                        <div style="display: flex; align-items: center; justify-content: center; height: 180px;">
+                            <svg width="150" height="150" viewBox="0 0 42 42">
+                                <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="var(--stone)" stroke-width="4"></circle>
+                                <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="var(--petroleum)" stroke-width="4" stroke-dasharray="75 25" stroke-dashoffset="25"></circle>
+                                <g class="chart-text">
+                                    <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" style="font-size: 6px; font-weight: 700; fill: var(--text-main);">75%</text>
+                                    <text x="50%" y="62%" dominant-baseline="middle" text-anchor="middle" style="font-size: 3px; fill: var(--text-sub);">STANDARD</text>
+                                </g>
+                            </svg>
+                        </div>
+                        <div style="display: flex; justify-content: center; gap: 15px; margin-top: 10px;">
+                            <div style="display: flex; align-items: center; gap: 5px; font-size: 10px;">
+                                <div style="width: 8px; height: 8px; background: var(--petroleum); border-radius: 2px;"></div> Standard
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 5px; font-size: 10px;">
+                                <div style="width: 8px; height: 8px; background: var(--stone); border-radius: 2px;"></div> Fallback
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div style="padding: 20px; border-bottom: 1px solid var(--border);">
+                        <h3 style="font-weight: 700;">Negotiation Intelligence Dashboard</h3>
+                    </div>
+                    <table class="main-table">
+                        <thead>
+                            <tr>
+                                <th>Clause Name</th>
+                                <th>Standard Success</th>
+                                <th>Fallback Usage</th>
+                                <th>Avg. Negotiation Rounds</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Liability Cap</td><td>62%</td><td>33%</td><td>2.8</td></tr>
+                            <tr><td>Confidentiality Period</td><td>88%</td><td>10%</td><td>1.4</td></tr>
+                            <tr><td>Governing Law</td><td>94%</td><td>4%</td><td>1.1</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <aside class="detail-panel" id="detailPanel">
+                <div class="detail-content">
+                    <button onclick="closeDetail()" style="float: right; cursor: pointer; border: none; background: none; font-size: 24px;">×</button>
+                    <h3 id="detName" style="font-weight: 700; font-size: 20px; margin-bottom: 20px;">Exceptions to Confidentiality</h3>
+                    
+                    <div class="pos-card" style="border-left-color: var(--petroleum);">
+                        <h4 style="font-size: 10px; color: var(--petroleum); margin-bottom: 4px; font-family: var(--font-mono);">PREFERRED POSITION</h4>
+                        <p id="detPref" style="font-size: 13px;">All 4 standard exceptions</p>
+                    </div>
+                    <div class="pos-card" style="border-left-color: #f39c12;">
+                        <h4 style="font-size: 10px; color: #f39c12; margin-bottom: 4px; font-family: var(--font-mono);">FALLBACK 1</h4>
+                        <p id="detFall1" style="font-size: 13px;">3 of 4 exceptions</p>
+                    </div>
+                    <div class="pos-card" style="border-left-color: #e67e22;">
+                        <h4 style="font-size: 10px; color: #e67e22; margin-bottom: 4px; font-family: var(--font-mono);">FALLBACK 2</h4>
+                        <p id="detFall2" style="font-size: 13px;">Modified language conceptually covered</p>
+                    </div>
+                    <div class="pos-card" style="border-left-color: #e74c3c;">
+                        <h4 style="font-size: 10px; color: #e74c3c; margin-bottom: 4px; font-family: var(--font-mono);">RED LINE</h4>
+                        <p id="detRed" style="font-size: 13px;">Fewer than 3 exceptions</p>
+                    </div>
+
+                    <div class="escalation-box">
+                        <div class="escalation-header">🚨 Escalation Trigger</div>
+                        <p id="detTrigger" style="font-size: 13px; color: #c0392b; line-height: 1.4; font-weight: 500;">Independently developed exception is missing and cannot be added</p>
+                    </div>
+
+                    <div style="margin-top: 30px; display: flex; flex-direction: column; gap: 8px;">
+                        <button class="btn btn-upload" style="width:100%; justify-content:center; padding:12px;" onclick="openReviewModal(&#39;Requesting clause Review&#39;)">Request Clause Review</button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+</div>
+
+<script>
+    const API_BASE = '';
+    let uploadedClauses = [];
+    let classificationsById = new Map();
+    let isClassifying = false;
+
+    const labelStyles = {
+        Relevant: { dot: 'dot-relevant', color: '#27ae60' },
+        Helpful: { dot: 'dot-helpful', color: '#f39c12' },
+        Irrelevant: { dot: 'dot-irrelevant', color: '#7f8c8d' }
+    };
+
+    function escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, char => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        }[char]));
+    }
+
+    function setStatus(message, isError = false) {
+        const topbarStatus = document.getElementById('topbarStatus');
+        const chatStatus = document.getElementById('chatStatus');
+        topbarStatus.textContent = message;
+        topbarStatus.className = isError ? 'error-text' : 'status-text';
+        chatStatus.textContent = message;
+        chatStatus.className = isError ? 'error-text' : 'status-text';
+    }
+
+    function syncUploadHint() {
+        setStatus('');
+    }
+
+    function setBusy(isBusy) {
+        document.getElementById('uploadBtn').disabled = isBusy;
+        document.getElementById('askBtn').disabled = isBusy || uploadedClauses.length === 0;
+        document.getElementById('scenarioInput').disabled = isBusy || uploadedClauses.length === 0;
+    }
+
+    function labelMarkup(label) {
+        if (!label || label === 'Irrelevant') {
+            return '';
+        }
+
+        const style = labelStyles[label] || labelStyles.Irrelevant;
+        return `<span class="relevancy-dot ${style.dot}"></span><span class="label-text" style="color:${style.color}">${escapeHtml(label)}</span>`;
+    }
+
+    function renderClauses() {
+        const tbody = document.getElementById('clauseBody');
+
+        if (!uploadedClauses.length) {
+            tbody.innerHTML = '<tr><td colspan="3" class="status-text">Upload a playbook to load clauses.</td></tr>';
+            closeDetail();
+            return;
+        }
+
+        tbody.innerHTML = uploadedClauses.map(clause => {
+            const result = classificationsById.get(Number(clause.id));
+            return `
+                <tr class="clickable-row" onclick="openClauseDetail(${Number(clause.id)})">
+                    <td><strong>${Number(clause.id)}. ${escapeHtml(clause.name)}</strong></td>
+                    <td>${escapeHtml(clause.summary)}</td>
+                    <td>${isClassifying ? '<span class="evaluation-spinner"></span>' : labelMarkup(result?.label)}</td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    function openPlaybookPicker() {
+        document.getElementById('playbookInput').click();
+    }
+
+    async function uploadPlaybook(event) {
+        const file = event.target.files[0];
+        await uploadPlaybookFile(file);
+        event.target.value = '';
+    }
+
+    async function uploadPlaybookFile(file) {
+        if (!file) {
+            return;
+        }
+
+        setBusy(true);
+        setStatus('');
+
+        const formData = new FormData();
+        formData.append('file', file);
+
+        try {
+            const response = await fetch(`${API_BASE}/api/playbook/upload`, {
+                method: 'POST',
+                body: formData
+            });
+            const payload = await response.json();
+
+            if (!response.ok) {
+                throw new Error(payload.detail || 'Playbook upload failed');
+            }
+
+            uploadedClauses = payload.clauses || [];
+            classificationsById = new Map();
+            document.getElementById('activePlaybook').innerHTML = `<option>${escapeHtml(payload.playbook_name || 'Playbook')}</option>`;
+            document.getElementById('scenarioInput').placeholder = 'Ask about negotiation scenarios...';
+            renderClauses();
+            syncUploadHint();
+        } catch (error) {
+            setStatus(error.message, true);
+        } finally {
+            setBusy(false);
+        }
+    }
+
+    function handleScenarioKey(event) {
+        if (event.key === 'Enter') {
+            submitScenario();
+        }
+    }
+
+    async function submitScenario() {
+        const input = document.getElementById('scenarioInput');
+        const context = input.value.trim();
+
+        if (!uploadedClauses.length) {
+            setStatus('Upload a playbook before asking a scenario.', true);
+            return;
+        }
+
+        if (!context) {
+            setStatus('Enter a negotiation scenario first.', true);
+            return;
+        }
+
+        setBusy(true);
+        setStatus('');
+        input.value = '';
+        isClassifying = true;
+        renderClauses();
+
+        try {
+            const response = await fetch(`${API_BASE}/api/playbook/classify`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ context })
+            });
+            const payload = await response.json();
+
+            if (!response.ok) {
+                throw new Error(payload.detail || 'Classification failed');
+            }
+
+            classificationsById = new Map((payload.results || []).map(result => [Number(result.clause_id), result]));
+            isClassifying = false;
+            renderClauses();
+            syncUploadHint();
+        } catch (error) {
+            isClassifying = false;
+            renderClauses();
+            setStatus(error.message, true);
+        } finally {
+            setBusy(false);
+        }
+    }
+
+    function openReviewModal(title) {
+        document.getElementById('modalTitle').innerText = title;
+        document.getElementById('reviewModal').style.display = 'flex';
+    }
+
+    function closeReviewModal() {
+        document.getElementById('reviewModal').style.display = 'none';
+        document.querySelectorAll('.modal-input, .modal-textarea').forEach(el => el.value = '');
+    }
+
+    function openClauseDetail(clauseId) {
+        const clause = uploadedClauses.find(item => Number(item.id) === Number(clauseId));
+        if (!clause) {
+            return;
+        }
+
+        openDetail(
+            clause.name,
+            clause.preferred,
+            clause.fallbacks?.[0] || '',
+            clause.fallbacks?.[1] || '',
+            clause.redline,
+            clause.escalation
+        );
+    }
+
+    function openDetail(name, pref, f1, f2, red, trigger) {
+        document.getElementById('detName').innerText = name;
+        document.getElementById('detPref').innerText = pref;
+        document.getElementById('detFall1').innerText = f1;
+        document.getElementById('detFall2').innerText = f2;
+        document.getElementById('detRed').innerText = red;
+        document.getElementById('detTrigger').innerText = trigger;
+        document.getElementById('detailPanel').classList.add('open');
+    }
+
+    function closeDetail() {
+        document.getElementById('detailPanel').classList.remove('open');
+    }
+
+    function switchView(v) {
+        document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+        event.currentTarget.classList.add('active');
+        
+        document.getElementById('clausesView').style.display = v === 'clauses' ? 'flex' : 'none';
+        document.getElementById('statsView').style.display = v === 'stats' ? 'block' : 'none';
+        document.getElementById('viewTitle').innerText = v === 'clauses' ? 'Playbook Clauses' : 'Global Statistics';
+        closeDetail();
+    }
+
+    function toggleTheme() {
+        const body = document.body;
+        body.setAttribute('data-theme', body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    }
+
+    renderClauses();
+    setBusy(false);
+    syncUploadHint();
+</script>
+
+
+</body></html>
