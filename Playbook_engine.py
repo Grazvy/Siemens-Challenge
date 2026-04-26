@@ -127,10 +127,14 @@ Red Line: {clause['redline']}
 
 ---
 
+explain for each label why it was included or excluded, then give the conclusion and final label.
 Return ONLY valid JSON:
 
 {{
-  "reason": "...",
+  "explanation for relevant": "...",
+  "explanation for helpful": "...",
+  "explanation for relevant": "...",
+  "conclusion": "...",
   "clause_id": {clause['id']},
   "clause_name": "{clause['name']}",
   "label": "..."
